@@ -837,4 +837,4 @@
         </div>
     </section>
 @endif
-\n@endsection
+@endsection
