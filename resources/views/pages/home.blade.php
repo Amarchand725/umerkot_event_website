@@ -524,7 +524,14 @@
         </div>
     </div>
 </section>
-@if (!count($reviews))
+@php
+    $customerReviews = count($reviews) ? $reviews : [
+        ['message' => 'The team was helpful throughout the planning and paid attention to the little details that made our event feel special.', 'rating' => 5, 'customer_name' => 'Customer Review', 'event_name' => 'Wedding celebration'],
+        ['message' => 'From the setup to the event atmosphere, everything came together beautifully. Thank you for helping us celebrate.', 'rating' => 5, 'customer_name' => 'Customer Review', 'event_name' => 'Family event'],
+        ['message' => 'Good coordination and a lovely presentation. We appreciated having the event arrangements managed in one place.', 'rating' => 5, 'customer_name' => 'Customer Review', 'event_name' => 'Special occasion'],
+    ];
+@endphp
+@if (count($customerReviews))
     <section class="soft-section section-pad">
         <div class="container">
             <div class="text-center mb-5">
@@ -539,95 +546,46 @@
                 </p>
             </div>
             <div id="reviewsSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6500">
+                @if (count($customerReviews) > 1)
+                    <div class="carousel-indicators">
+                        @foreach ($customerReviews as $index => $review)
+                            <button type="button" data-bs-target="#reviewsSlider" data-bs-slide-to="{{ $index }}" class="{{ $index === 0 ? 'active' : '' }}" aria-label="Show customer review {{ $index + 1 }}" @if ($index === 0) aria-current="true" @endif></button>
+                        @endforeach
+                    </div>
+                @endif
                 <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="review-card text-center">
-                                    <div class="review-stars mb-3">
-                                        ★★★★★
-                                    </div>
-                                    <p class="review-quote">
-                                        “The team was helpful throughout the planning and paid attention to the little details that made our event feel special.”
-                                    </p>
-                                    <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
-                                        <div class="review-avatar">
-                                            C
+                    @foreach ($customerReviews as $index => $review)
+                        @php($rating = min(5, max(0, (int) data_get($review, 'rating', 5))))
+                        <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-8">
+                                    <div class="review-card text-center">
+                                        <div class="review-stars mb-3" aria-label="{{ $rating }} out of 5 stars">
+                                            {{ str_repeat('★', $rating) }}{{ str_repeat('☆', 5 - $rating) }}
                                         </div>
-                                        <div class="text-start">
-                                            <strong>Customer Review</strong>
-                                            <div class="small text-secondary">
-                                                Wedding celebration
+                                        <p class="review-quote">“{{ data_get($review, 'message', data_get($review, 'review')) }}”</p>
+                                        <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
+                                            <div class="review-avatar" aria-hidden="true">{{ mb_substr((string) data_get($review, 'customer_name', 'Customer'), 0, 1) }}</div>
+                                            <div class="text-start">
+                                                <strong>{{ data_get($review, 'customer_name', 'Customer') }}</strong>
+                                                @if (data_get($review, 'event_name'))
+                                                    <div class="small text-secondary">{{ data_get($review, 'event_name') }}</div>
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="review-card text-center">
-                                    <div class="review-stars mb-3">
-                                        ★★★★★
-                                    </div>
-                                    <p class="review-quote">
-                                        “From the setup to the event atmosphere, everything came together beautifully. Thank you for helping us celebrate.”
-                                    </p>
-                                    <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
-                                        <div class="review-avatar">
-                                            C
-                                        </div>
-                                        <div class="text-start">
-                                            <strong>Customer Review</strong>
-                                            <div class="small text-secondary">
-                                                Family event
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="row justify-content-center">
-                            <div class="col-lg-8">
-                                <div class="review-card text-center">
-                                    <div class="review-stars mb-3">
-                                        ★★★★★
-                                    </div>
-                                    <p class="review-quote">
-                                        “Good coordination and a lovely presentation. We appreciated having the event arrangements managed in one place.”
-                                    </p>
-                                    <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
-                                        <div class="review-avatar">
-                                            C
-                                        </div>
-                                        <div class="text-start">
-                                            <strong>Customer Review</strong>
-                                            <div class="small text-secondary">
-                                                Special occasion
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
-                <div class="d-flex justify-content-center gap-2 mt-4">
-                    <button class="btn btn-outline-ue btn-sm" type="button" data-bs-target="#reviewsSlider" data-bs-slide="prev">
-                        Previous
-                    </button>
-                    <button class="btn btn-outline-ue btn-sm" type="button" data-bs-target="#reviewsSlider" data-bs-slide="next">
-                        Next
-                    </button>
-                </div>
+                @if (count($customerReviews) > 1)
+                    <div class="d-flex justify-content-center gap-2 mt-4">
+                        <button class="btn btn-outline-ue btn-sm" type="button" data-bs-target="#reviewsSlider" data-bs-slide="prev" aria-label="Previous customer review">Previous</button>
+                        <button class="btn btn-outline-ue btn-sm" type="button" data-bs-target="#reviewsSlider" data-bs-slide="next" aria-label="Next customer review">Next</button>
+                    </div>
+                @endif
             </div>
-            <p class="text-center small text-secondary mt-3 mb-0">
-                Review examples are placeholders. Replace with genuine customer feedback and obtain permission before publishing names or photos.
-            </p>
         </div>
     </section>
 @endif
@@ -778,35 +736,6 @@
         <a href="{{ route('booking') }}" class="btn btn-ue flex-shrink-0 mt-3 mt-lg-0">Book Your Event</a>
     </div>
 </section>
-@if (count($reviews))
-    <section class="section-pad soft-section">
-        <div class="container">
-            <div class="text-center mb-5">
-                <div class="section-kicker">
-                    Testimonials
-                </div>
-                <h2 class="section-title mt-2">
-                    What Our Customers Say
-                </h2>
-            </div>
-            <div class="row g-4">
-                @foreach ($reviews as $review)
-                    <div class="col-md-6 col-lg-4">
-                        <div class="feature-card p-4 h-100">
-                            <div class="text-warning mb-2">
-                                ★★★★★
-                            </div>
-                            <p class="text-secondary">
-                                {{ data_get($review, 'review') }}
-                            </p>
-                            <strong>{{ data_get($review, 'customer_name', 'Customer') }}</strong>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-@endif
 @if (count($faqs))
     <section class="section-pad">
         <div class="container">

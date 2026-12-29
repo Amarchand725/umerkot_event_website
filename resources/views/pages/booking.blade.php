@@ -34,43 +34,43 @@
                                 <label class="form-label">
                                     Full name *
                                 </label>
-                                <input class="form-control" required name="name" placeholder="Your full name">
+                                <input class="form-control" required name="name" value="{{ old('name') }}" placeholder="Your full name">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
                                     Phone / WhatsApp *
                                 </label>
-                                <input class="form-control" required type="tel" name="phone" placeholder="03XX XXXXXXX">
+                                <input class="form-control" required type="tel" name="phone" value="{{ old('phone') }}" placeholder="03XX XXXXXXX">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
                                     Email (optional)
                                 </label>
-                                <input class="form-control" type="email" name="email" placeholder="you@example.com">
+                                <input class="form-control" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
                                     Event type *
                                 </label>
-                                <select class="form-select" name="event_type" required><option value="">Choose event type</option><option>Wedding</option><option>Engagement</option><option>Birthday</option><option>Corporate event</option><option>Other</option></select>
+                                <select class="form-select" name="event_type" required><option value="">Choose event type</option>@foreach (['Wedding', 'Engagement', 'Birthday', 'Corporate event', 'Other'] as $eventType)<option value="{{ $eventType }}" @selected(old('event_type') === $eventType)>{{ $eventType }}</option>@endforeach</select>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
                                     Event date *
                                 </label>
-                                <input class="form-control" type="date" name="event_date" min="{{ now()->toDateString() }}" required>
+                                <input class="form-control" type="date" name="event_date" value="{{ old('event_date') }}" min="{{ now()->toDateString() }}" required>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">
                                     Expected guests
                                 </label>
-                                <input class="form-control" type="number" name="expected_guests" min="1" placeholder="e.g. 200">
+                                <input class="form-control" type="number" name="expected_guests" value="{{ old('expected_guests') }}" min="1" placeholder="e.g. 200">
                             </div>
                             <div class="col-12">
                                 <label class="form-label">
                                     Event location / venue
                                 </label>
-                                <input class="form-control" name="location" placeholder="Area, venue or city">
+                                <input class="form-control" name="location" value="{{ old('location') }}" placeholder="Area, venue or city">
                             </div>
                             <div class="col-12">
                                 <label class="form-label">
@@ -79,7 +79,7 @@
                                 <div class="row g-2">
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Stage Decoration" name="services[]" id="s0">
+                                            <input class="form-check-input" type="checkbox" value="Stage Decoration" name="services[]" id="s0" @checked(in_array('Stage Decoration', (array) old('services', [])))>
                                             <label class="form-check-label" for="s0">
                                                 Stage Decoration
                                             </label>
@@ -87,7 +87,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Sound System" name="services[]" id="s1">
+                                            <input class="form-check-input" type="checkbox" value="Sound System" name="services[]" id="s1" @checked(in_array('Sound System', (array) old('services', [])))>
                                             <label class="form-check-label" for="s1">
                                                 Sound System
                                             </label>
@@ -95,7 +95,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Lighting" name="services[]" id="s2">
+                                            <input class="form-check-input" type="checkbox" value="Lighting" name="services[]" id="s2" @checked(in_array('Lighting', (array) old('services', [])))>
                                             <label class="form-check-label" for="s2">
                                                 Lighting
                                             </label>
@@ -103,7 +103,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Tent Services" name="services[]" id="s3">
+                                            <input class="form-check-input" type="checkbox" value="Tent Services" name="services[]" id="s3" @checked(in_array('Tent Services', (array) old('services', [])))>
                                             <label class="form-check-label" for="s3">
                                                 Tent Services
                                             </label>
@@ -111,7 +111,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Event Planning" name="services[]" id="s4">
+                                            <input class="form-check-input" type="checkbox" value="Event Planning" name="services[]" id="s4" @checked(in_array('Event Planning', (array) old('services', [])))>
                                             <label class="form-check-label" for="s4">
                                                 Event Planning
                                             </label>
@@ -119,7 +119,7 @@
                                     </div>
                                     <div class="col-sm-6">
                                         <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" value="Complete Event Setup" name="services[]" id="s5">
+                                            <input class="form-check-input" type="checkbox" value="Complete Event Setup" name="services[]" id="s5" @checked(in_array('Complete Event Setup', (array) old('services', [])))>
                                             <label class="form-check-label" for="s5">
                                                 Complete Event Setup
                                             </label>
@@ -131,7 +131,7 @@
                                 <label class="form-label">
                                     Tell us more
                                 </label>
-                                <textarea class="form-control" name="message" rows="4" placeholder="Describe your event, ideas and budget (optional)"></textarea>
+                                <textarea class="form-control" name="message" rows="4" placeholder="Describe your event, ideas and budget (optional)">{{ old('message') }}</textarea>
                             </div>
                             <div class="col-12">
                                 <button class="btn btn-ue" type="submit">
@@ -203,7 +203,7 @@
                     </div>
                 </div>
                 <div class="alert alert-warning small mt-4">
-                    This starter form is front-end only. Connect it to your Laravel CRM booking/inquiry endpoint before going live.
+                    After your request is accepted, our team will contact you to discuss the details.
                 </div>
             </div>
         </div>

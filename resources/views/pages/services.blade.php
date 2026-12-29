@@ -32,7 +32,7 @@
                                 <p class="text-secondary">
                                     {{ data_get($service, 'description') }}
                                 </p>
-                                <a class="fw-bold" href="{{ route('booking', ['service' => data_get($service, 'slug')]) }}" style="color:var(--ue-pink-dark)">Enquire about this service →</a>
+                                <a class="fw-bold" href="{{ route('booking', ['service' => data_get($service, 'id', data_get($service, 'slug'))]) }}" style="color:var(--ue-pink-dark)">Enquire about this service →</a>
                             </div>
                         </div>
                     </div>

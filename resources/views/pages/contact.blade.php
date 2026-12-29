@@ -72,19 +72,19 @@
                         <label class="form-label">
                             Your name
                         </label>
-                        <input class="form-control" name="name" required placeholder="Name">
+                        <input class="form-control" name="name" value="{{ old('name') }}" required placeholder="Name">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
                             Phone or email
                         </label>
-                        <input class="form-control" name="contact" required placeholder="Contact details">
+                        <input class="form-control" name="contact" value="{{ old('contact') }}" required placeholder="Contact details">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
                             Message
                         </label>
-                        <textarea class="form-control" name="message" rows="4" required placeholder="Write your message"></textarea>
+                        <textarea class="form-control" name="message" rows="4" required placeholder="Write your message">{{ old('message') }}</textarea>
                     </div>
                     <button class="btn btn-ue">
                         Send Message

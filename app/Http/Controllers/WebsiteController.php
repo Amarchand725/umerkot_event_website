@@ -15,14 +15,12 @@ class WebsiteController extends Controller
 
     public function home(): View
     {
-        $data = $this->crm->get('home');
-
         return view('pages.home', [
-            'sliders' => $data['sliders'] ?? [],
-            'packages' => $data['packages'] ?? $this->crm->get('packages'),
-            'services' => $data['services'] ?? $this->crm->get('services'),
-            'reviews' => $data['reviews'] ?? $this->crm->get('reviews'),
-            'faqs' => $data['faqs'] ?? $this->crm->get('faqs'),
+            'sliders' => $this->crm->get('sliders'),
+            'packages' => $this->crm->get('packages'),
+            'services' => $this->crm->get('services'),
+            'reviews' => $this->crm->get('reviews'),
+            'faqs' => $this->crm->get('faqs'),
         ]);
     }
 
@@ -43,7 +41,15 @@ class WebsiteController extends Controller
 
     public function gallery(): View
     {
-        return view('pages.gallery', ['gallery' => $this->crm->get('gallery')]);
+        $gallery = collect($this->crm->get('gallery'))
+            ->flatMap(fn ($item) => collect(data_get($item, 'images', []))->map(fn ($image) => [
+                'title' => data_get($image, 'title', data_get($item, 'title')),
+                'image_url' => data_get($image, 'url'),
+            ]))
+            ->values()
+            ->all();
+
+        return view('pages.gallery', compact('gallery'));
     }
 
     public function blogs(): View
@@ -53,7 +59,7 @@ class WebsiteController extends Controller
 
     public function blogShow(string $slug): View
     {
-        $blog = $this->crm->get('blog_detail', ['slug' => $slug]);
+        $blog = $this->crm->get('blog_detail', ['id' => $slug]);
 
         return view('pages.blog-show', compact('blog', 'slug'));
     }

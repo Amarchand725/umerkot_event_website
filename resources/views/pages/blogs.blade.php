@@ -33,9 +33,9 @@
                                     {{ data_get($blog, 'title') }}
                                 </h5>
                                 <p class="text-secondary">
-                                    {{ data_get($blog, 'excerpt') }}
+                                    {{ data_get($blog, 'excerpt', data_get($blog, 'description')) }}
                                 </p>
-                                <a class="fw-bold" href="{{ route('blogs.show', data_get($blog, 'slug')) }}" style="color:var(--ue-pink-dark)">Read article →</a>
+                                <a class="fw-bold" href="{{ route('blogs.show', data_get($blog, 'id', data_get($blog, 'slug'))) }}" style="color:var(--ue-pink-dark)">Read article →</a>
                             </div>
                         </article>
                     </div>

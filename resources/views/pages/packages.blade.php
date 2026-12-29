@@ -27,22 +27,22 @@
                                 {{ data_get($package, 'name') }}
                             </h3>
                             <div class="package-price">
-                                {{ data_get($package, 'price_label', 'Request a quote') }}
+                                {{ data_get($package, 'price_label', data_get($package, 'price') !== null ? number_format((float) data_get($package, 'price'), 2) : 'Request a quote') }}
                             </div>
                             <p class="text-secondary">
                                 {{ data_get($package, 'description') }}
                             </p>
-                            @if (is_array(data_get($package, 'features', []))
-                                && count(data_get($package, 'features', [])))
+                            @php($features = data_get($package, 'features', data_get($package, 'items', [])))
+                            @if (is_array($features) && count($features))
                                 <ul>
-                                    @foreach (data_get($package, 'features', []) as $feature)
+                                    @foreach ($features as $feature)
                                         <li>
                                             {{ is_array($feature) ? data_get($feature, 'name') : $feature }}
                                         </li>
                                     @endforeach
                                 </ul>
                             @endif
-                            <a class="btn btn-ue w-100" href="{{ route('booking', ['package' => data_get($package, 'slug')]) }}">Choose Package</a>
+                            <a class="btn btn-ue w-100" href="{{ route('booking', ['package' => data_get($package, 'id', data_get($package, 'slug'))]) }}">Choose Package</a>
                         </div>
                     </div>
                 @endforeach

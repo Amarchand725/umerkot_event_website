@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', data_get($blog, 'meta_title', data_get($blog, 'title', 'Blog | Umerkot Events')))
-@section('meta_description', data_get($blog, 'meta_description', data_get($blog, 'excerpt', 'Umerkot Events blog and event planning ideas.')))
+@section('meta_description', data_get($blog, 'meta_description', data_get($blog, 'excerpt', data_get($blog, 'description', 'Umerkot Events blog and event planning ideas.'))))
 @section('content')
 <section class="page-hero">
     <div class="container position-relative">
@@ -23,7 +23,7 @@
                     {{ data_get($blog, 'category', 'Umerkot Events') }}
                 </div>
                 <div class="blog-content">
-                    {!! nl2br(e(data_get($blog, 'content', ''))) !!}
+                    {!! nl2br(e(data_get($blog, 'content', data_get($blog, 'description', '')))) !!}
                 </div>
             </article>
         @else
