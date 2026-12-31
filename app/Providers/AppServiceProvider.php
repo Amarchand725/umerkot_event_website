@@ -15,8 +15,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(CrmApiService $crm): void
     {
-        View::composer('layouts.app', function ($view) use ($crm): void {
+        View::composer('*', function ($view) use ($crm): void {
             $view->with('siteSettings', $crm->settings());
+        });
+
+        View::composer('partials.footer', function ($view) use ($crm): void {
+            $view->with('footerServices', $crm->get('services', ['per_page' => 5]));
         });
     }
 }

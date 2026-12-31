@@ -40,7 +40,7 @@
                         Call Us
                     </h5>
                     <p class="text-secondary mb-0">
-                        {{ data_get($siteSettings, 'phone', 'Contact us') }}<br><small>Call our team</small>
+                        @if (filled(data_get($siteSettings, 'phone')))<a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) data_get($siteSettings, 'phone')) }}">{{ data_get($siteSettings, 'phone') }}</a>@else Contact us @endif<br><small>Call our team</small>
                     </p>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                         Email Us
                     </h5>
                     <p class="text-secondary mb-0">
-                        {{ data_get($siteSettings, 'email', 'Contact us') }}<br><small>Email our team</small>
+                        @if (filled(data_get($siteSettings, 'email')))<a href="mailto:{{ data_get($siteSettings, 'email') }}">{{ data_get($siteSettings, 'email') }}</a>@else Contact us @endif<br><small>Email our team</small>
                     </p>
                 </div>
             </div>
@@ -76,9 +76,16 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
-                            Phone or email
+                            Email (optional)
                         </label>
-                        <input class="form-control" name="contact" value="{{ old('contact') }}" required placeholder="Contact details">
+                        <input class="form-control" type="email" name="email" value="{{ old('email') }}" maxlength="255" autocomplete="email" placeholder="you@example.com">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Phone (optional)
+                        </label>
+                        <input class="form-control" type="tel" name="phone" value="{{ old('phone') }}" maxlength="40" autocomplete="tel" placeholder="Your phone number">
+                        <div class="form-text">Please provide an email address or phone number.</div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">
@@ -111,19 +118,25 @@
                 <p class="text-secondary">
                     Follow Umerkot Events for event inspiration, new setups and celebration highlights.
                 </p>
-                <div class="social-links mb-4">
-                    <a class="social-link" style="background:#17100c;color:#f5df8a" href="{{ data_get($siteSettings, 'facebook_url', '#') }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a class="social-link" style="background:#17100c;color:#f5df8a" href="{{ data_get($siteSettings, 'instagram_url', '#') }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a class="social-link" style="background:#17100c;color:#f5df8a" href="{{ data_get($siteSettings, 'tiktok_url', '#') }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a><a class="social-link" style="background:#17100c;color:#f5df8a" href="{{ data_get($siteSettings, 'youtube_url', '#') }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-                </div>
+                @if (collect(['facebook_url', 'instagram_url', 'twitter_url', 'linkedin_url', 'tiktok_url', 'youtube_url', 'whatsapp_url'])->contains(fn ($key) => filled(data_get($siteSettings, $key))))
+                    <div class="social-links mb-4">
+                        @foreach (['facebook_url' => ['Facebook', 'facebook'], 'instagram_url' => ['Instagram', 'instagram'], 'twitter_url' => ['Twitter', 'twitter'], 'linkedin_url' => ['LinkedIn', 'linkedin'], 'tiktok_url' => ['TikTok', 'tiktok'], 'youtube_url' => ['YouTube', 'youtube'], 'whatsapp_url' => ['WhatsApp', 'whatsapp']] as $key => [$label, $icon])
+                            @if (filled(data_get($siteSettings, $key)))
+                                <a class="social-link" style="background:#17100c;color:#f5df8a" href="{{ data_get($siteSettings, $key) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}"><i class="bi bi-{{ $icon }}"></i></a>
+                            @endif
+                        @endforeach
+                    </div>
+                @endif
                 <div class="section-kicker">
                     Find us
                 </div>
                 <h2 class="section-title mt-2">
-                    Umerkot, Sindh
+                    {{ data_get($siteSettings, 'address', 'Umerkot, Sindh') }}
                 </h2>
                 <p class="text-secondary">
-                    Replace the map search below with your exact business location or Google Maps embed before publishing.
+                    Find our business location.
                 </p>
-                <iframe class="map-frame" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Umerkot%2C%20Sindh%2C%20Pakistan&output=embed" title="Map of Umerkot, Sindh, Pakistan"></iframe>
+                <iframe class="map-frame" loading="lazy" allowfullscreen src="https://www.google.com/maps?q={{ urlencode((string) data_get($siteSettings, 'address', 'Umerkot, Sindh, Pakistan')) }}&output=embed" title="Map of {{ data_get($siteSettings, 'address', 'Umerkot, Sindh, Pakistan') }}"></iframe>
             </div>
         </div>
     </div>

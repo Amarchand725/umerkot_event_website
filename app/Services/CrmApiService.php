@@ -85,11 +85,47 @@ class CrmApiService
 
     public function settings(): array
     {
-        return cache()->remember('website.crm.settings', now()->addMinutes(10), fn () => $this->get('settings'));
+        return cache()->remember('website.crm.business_settings.v4', now()->addMinutes(10), function (): array {
+            $settings = collect($this->get('settings', ['per_page' => 100]))
+                ->filter(fn ($setting) => is_array($setting) && filled($setting['key'] ?? null))
+                ->unique('key')
+                ->mapWithKeys(fn (array $setting) => [
+                    str((string) $setting['key'])->lower()->replace([' ', '-', '.'], '_')->toString() => $setting['value'] ?? null,
+                ])
+                ->all();
+
+            foreach ([
+                'site_name' => ['business_name', 'company_name', 'name'],
+                'address' => ['business_address', 'company_address', 'office_address', 'location'],
+                'phone' => ['phone_number', 'business_phone', 'business_phone_number', 'company_phone', 'contact_phone', 'mobile', 'mobile_number'],
+                'email' => ['business_email', 'company_email', 'contact_email', 'support_email', 'sale_email'],
+                'whatsapp' => ['whatsapp_number', 'business_whatsapp', 'whatsapp_phone'],
+                'facebook_url' => ['facebook_link', 'facebook'],
+                'instagram_url' => ['instagram_link', 'instagram'],
+                'twitter_url' => ['twitter_link', 'twitter'],
+                'linkedin_url' => ['linked_in_link', 'linkedin_link', 'linkedin'],
+                'tiktok_url' => ['tiktok_link', 'tiktok'],
+                'youtube_url' => ['youtube_link', 'youtube'],
+                'whatsapp_url' => ['whatsapp_link'],
+            ] as $key => $aliases) {
+                if (filled($settings[$key] ?? null)) {
+                    continue;
+                }
+
+                foreach ($aliases as $alias) {
+                    if (filled($settings[$alias] ?? null)) {
+                        $settings[$key] = $settings[$alias];
+                        break;
+                    }
+                }
+            }
+
+            return $settings;
+        });
     }
 
     public function clearSettingsCache(): void
     {
-        cache()->forget('website.crm.settings');
+        cache()->forget('website.crm.business_settings.v4');
     }
 }

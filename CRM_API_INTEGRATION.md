@@ -6,9 +6,11 @@ This website calls the Umerkot Events backend from Laravel using `CrmApiService`
 
 | Purpose | Endpoint |
 |---|---|
+| Business settings | `business-settings` |
 | Homepage sliders | `sliders` |
 | Packages | `packages` |
 | Services | `services` |
+| Service detail | `services/{id}` using a ULID |
 | Gallery | `galleries` |
 | Blog list | `blogs` |
 | Blog detail | `blogs/{id}` using a ULID |
@@ -26,10 +28,11 @@ The website maps the backend resources as follows:
 - Blogs provide `id` (ULID), `title`, `description`, and `image_url`.
 - Reviews provide `customer_name`, `rating`, and `message`.
 - FAQs provide `question` and `answer`.
+- Business settings provide `key` and `value`; the website turns these records into a shared settings map for the layout and contact page.
 
 ## Forms
 
-The backend route table currently has no settings, contact, or booking endpoints. Contact and booking submissions remain unconfigured; the website will not claim a request was sent until the backend exposes those POST routes.
+Contact submissions use `POST contact-us` with `name`, `message`, and at least one of `email` or `phone`. The website validates and forwards those fields to the backend. The backend route table currently has no booking endpoint, so booking submissions remain unconfigured.
 
 ## Configuration
 

@@ -20,11 +20,23 @@
         <div class="container">
             <div class="row g-4">
                 @foreach ($services as $service)
+                    @php
+                        $serviceName = strtolower((string) data_get($service, 'name', ''));
+                        $serviceImage = data_get($service, 'image_url');
+                        if (!filled($serviceImage)) {
+                            $serviceImage = match (true) {
+                                str_contains($serviceName, 'stage'), str_contains($serviceName, 'decor') => 'https://images.unsplash.com/photo-1507504031003-b417219a0?auto=format&fit=crop&w=900&q=80',
+                                str_contains($serviceName, 'sound'), str_contains($serviceName, 'music'), str_contains($serviceName, 'audio') => 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80',
+                                str_contains($serviceName, 'light') => 'https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&w=900&q=80',
+                                str_contains($serviceName, 'tent') => 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
+                                str_contains($serviceName, 'plan'), str_contains($serviceName, 'coordinat') => 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80',
+                                default => 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80',
+                            };
+                        }
+                    @endphp
                     <div class="col-md-6 col-lg-4">
                         <div class="service-card h-100">
-                            @if (data_get($service, 'image_url'))
-                                <img alt="{{ data_get($service, 'name') }}" src="{{ data_get($service, 'image_url') }}">
-                            @endif
+                            <img alt="{{ data_get($service, 'name', 'Event service') }}" src="{{ $serviceImage }}" loading="lazy">
                             <div class="card-body">
                                 <h5>
                                     {{ data_get($service, 'name') }}

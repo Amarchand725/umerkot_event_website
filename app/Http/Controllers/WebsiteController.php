@@ -34,6 +34,15 @@ class WebsiteController extends Controller
         return view('pages.services', ['services' => $this->crm->get('services')]);
     }
 
+    public function serviceShow(string $id): View
+    {
+        $service = $this->crm->get('service_detail', ['id' => $id]);
+
+        abort_if(empty($service), 404);
+
+        return view('pages.service-show', compact('service'));
+    }
+
     public function packages(): View
     {
         return view('pages.packages', ['packages' => $this->crm->get('packages')]);
@@ -72,8 +81,9 @@ class WebsiteController extends Controller
     public function contactStore(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:150'],
-            'contact' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['nullable', 'required_without:phone', 'email', 'max:255'],
+            'phone' => ['nullable', 'required_without:email', 'string', 'max:40'],
             'message' => ['required', 'string', 'max:5000'],
         ]);
 

@@ -8,9 +8,15 @@
                 <p class="mt-3 text-white-50">
                     Thoughtful planning, beautiful details and unforgettable celebrations. Your occasion, our passion.
                 </p>
-                <div class="social-links d-flex flex-wrap gap-2 mt-4" aria-label="Social media links">
-                    <a class="social-link" href="{{ data_get($siteSettings, 'facebook_url', '#') }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a class="social-link" href="{{ data_get($siteSettings, 'instagram_url', '#') }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a class="social-link" href="{{ data_get($siteSettings, 'tiktok_url', '#') }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a><a class="social-link" href="{{ data_get($siteSettings, 'youtube_url', '#') }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a class="social-link" href="{{ data_get($siteSettings, 'whatsapp_url', '#') }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                </div>
+                @if (collect(['facebook_url', 'instagram_url', 'twitter_url', 'linkedin_url', 'tiktok_url', 'youtube_url', 'whatsapp_url'])->contains(fn ($key) => filled(data_get($siteSettings, $key))))
+                    <div class="social-links d-flex flex-wrap gap-2 mt-4" aria-label="Social media links">
+                        @foreach (['facebook_url' => ['Facebook', 'facebook'], 'instagram_url' => ['Instagram', 'instagram'], 'twitter_url' => ['Twitter', 'twitter'], 'linkedin_url' => ['LinkedIn', 'linkedin'], 'tiktok_url' => ['TikTok', 'tiktok'], 'youtube_url' => ['YouTube', 'youtube'], 'whatsapp_url' => ['WhatsApp', 'whatsapp']] as $key => [$label, $icon])
+                            @if (filled(data_get($siteSettings, $key)))
+                                <a class="social-link" href="{{ data_get($siteSettings, $key) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}"><i class="bi bi-{{ $icon }}"></i></a>
+                            @endif
+                        @endforeach
+                    </div>
+                @endif
             </div>
             <div class="col-6 col-lg-2">
                 <h6 class="text-white">
@@ -39,37 +45,33 @@
                     Our services
                 </h6>
                 <ul class="list-unstyled lh-lg">
-                    <li>
-                        Stage & decor
-                    </li>
-                    <li>
-                        Sound system
-                    </li>
-                    <li>
-                        Lighting
-                    </li>
-                    <li>
-                        Tent arrangements
-                    </li>
-                    <li>
-                        Event planning
-                    </li>
+                    @forelse ($footerServices as $service)
+                        @if (filled(data_get($service, 'id')))
+                            <li><a href="{{ route('services.show', data_get($service, 'id')) }}">{{ data_get($service, 'name', 'Service') }}</a></li>
+                        @endif
+                    @empty
+                        <li><a href="{{ route('services') }}">View all services</a></li>
+                    @endforelse
                 </ul>
             </div>
             <div class="col-lg-3">
                 <h6 class="text-white">
                     Get in touch
                 </h6>
+
                 <p class="text-white-50 mb-1">
                     {{ data_get($siteSettings, 'address', 'Umerkot, Sindh, Pakistan') }}
                 </p>
-                <p class="text-white-50 mb-1">
-                    Phone: {{ data_get($siteSettings, 'phone', 'Contact us') }}
-                </p>
-                <p class="text-white-50">
-                    WhatsApp: {{ data_get($siteSettings, 'whatsapp', 'Contact us') }}
-                </p>
-                <a class="btn btn-outline-ue btn-sm mt-2" href="{{ route('contact') }}">Contact us</a>
+                @if (filled(data_get($siteSettings, 'phone')))
+                    <p class="text-white-50 mb-1">Phone: <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) data_get($siteSettings, 'phone')) }}">{{ data_get($siteSettings, 'phone') }}</a></p>
+                @endif
+                @if (filled(data_get($siteSettings, 'email')))
+                    <p class="text-white-50 mb-1">Email: <a href="mailto:{{ data_get($siteSettings, 'email') }}">{{ data_get($siteSettings, 'email') }}</a></p>
+                @endif
+                @if (filled(data_get($siteSettings, 'whatsapp')))
+                    <p class="text-white-50">WhatsApp: {{ data_get($siteSettings, 'whatsapp') }}</p>
+                @endif
+                <a class="btn btn-outline-ue btn-sm mt-2" style="color:#fff" href="{{ route('contact') }}">Contact us</a>
             </div>
         </div>
         <div class="footer-app-promo d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">

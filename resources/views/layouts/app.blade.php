@@ -8,6 +8,15 @@
         <title>
             @yield('title', data_get($siteSettings, 'site_name', 'Umerkot Events'))
         </title>
+        @php
+            $faviconSetting = trim((string) data_get($siteSettings, 'favicon', ''));
+            $faviconUrl = filter_var($faviconSetting, FILTER_VALIDATE_URL)
+                ? $faviconSetting
+                : (str_starts_with(ltrim($faviconSetting, '/'), 'storage/') || str_starts_with(ltrim($faviconSetting, '/'), 'assets/')
+                    ? asset(ltrim($faviconSetting, '/'))
+                    : asset('assets/images/umerkot-events-logo.jpg'));
+        @endphp
+        <link rel="icon" href="{{ $faviconUrl }}">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
         @stack('styles')
